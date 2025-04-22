@@ -1,12 +1,17 @@
-import React from "react";
+// client/pages/Home.js
 
-// useFetch
-import { useFetch } from "../hooks/useFetch";
+import React from "react";
+import useFetch from "../hooks/useFetch";
 
 const Home = () => {
-  const { data } = useFetch("/products?populate=*");
+  const { data, isLoading, error } = useFetch("/products");
+
+  if (isLoading) return <div>Carregando...</div>;
+  if (error) return <div>Erro ao carregar os produtos</div>;
+
   console.log(data);
-  return <div>Home</div>;
+
+  return <div></div>;
 };
 
 export default Home;

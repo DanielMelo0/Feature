@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { request } from '../request';
+import { useState, useEffect } from "react";
+import { request } from "../request";
 
 const useFetch = (url) => {
   const [data, setData] = useState(null);
@@ -14,11 +14,13 @@ const useFetch = (url) => {
         setData(res.data.data);
       } catch (error) {
         setError(error);
+        console.error("Erro ao buscar dados:", error);
       }
       setIsLoading(false);
     };
     fetchData();
   }, [url]);
+  console.log("API URL:", request.defaults.baseURL);
 
   return { data, isLoading, error };
 };
