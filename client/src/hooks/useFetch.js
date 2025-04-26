@@ -20,7 +20,6 @@ const useFetch = (url) => {
     };
     fetchData();
   }, [url]);
-  console.log("API URL:", request.defaults.baseURL);
 
   return { data, isLoading, error };
 };
