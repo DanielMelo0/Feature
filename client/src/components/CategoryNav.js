@@ -1,7 +1,33 @@
-import React from 'react';
+import React from "react";
+
+// useFetch Hook
+import useFetch from "../hooks/useFetch";
+// Link
+import { Link } from "react-router-dom";
 
 const CategoryNav = () => {
-  return <div>CategoryNav</div>;
+  const { data } = useFetch("/categories");
+  console.log(data);
+
+  return (
+    <aside>
+      <div className="bg-primary flex flex-col w-[286px] h-[500px] rounded-[8px] overflow-hidden">
+        <div className="bg-accent py-4 font-semibold flex justify-center items-center uppercase text-primary">
+          Browse Categories
+        </div>
+        <div className="flex flex-col gap-y-6 p-6">
+          {data?.map((category) => {
+            console.log(category);
+            return (
+              <Link className="cursor-pointer uppercase" key={category.id}>
+                {category.title}
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+    </aside>
+  );
 };
 
 export default CategoryNav;

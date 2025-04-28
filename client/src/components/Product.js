@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 const Product = ({ product }) => {
-  console.log(product);
   return (
     <Link to={`/product/${product.id}`}>
       <div className="grad w-full h-[362px] group rounded-[8px] overflow-hidden relative ">
@@ -26,7 +25,7 @@ const Product = ({ product }) => {
         {/* Text */}
         <div className="px-5 pb-8 flex flex-col">
           {/* Category Title */}
-          <div className="text-sm font-bold text-accent capitalize mb-2">
+          <div className="text-sm font-bo ld text-accent capitalize mb-2">
             {product.categories[0].title}
           </div>
 
@@ -34,7 +33,7 @@ const Product = ({ product }) => {
           <div className="text-[15px] font-semibold  mb-4 lg:mb-9">
             {product.title.substring(0, 35)} ...
           </div>
-          {/* Price*/}
+          {/* Price */}
           <div className="text-lg text-accent font-semibold">
             R$ {product.price}
           </div>

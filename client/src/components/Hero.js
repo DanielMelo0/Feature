@@ -17,16 +17,53 @@ const Hero = () => {
             <CategoryNav />
           </div>
           {/* Main SideBar */}
-          <div className="w-full max-w-lg lf:max-w-[734px] mx-auto">
+          <div className="w-full max-w-lg lg:max-w-[734px] mx-auto">
             <MainSlider />
           </div>
-          {/* Promo Imgs */}
-          <div className=" flex flex-col gap-y-[30px] w-full max-w-lg mx-auto h-[500px] bg-pink-50/10">
+          {/* Promos  */}
+          <div className="flex flex-col gap-y-[30px] w-full  max-w-lg mx-auto h-[500px] ">
             {/* Promo 1 */}
-            <div>Promo 1</div>
-
+            <div className="grad flex-1 h-[250px] rounded-[8px] overflow-hidden relative p-6">
+              {/* Text */}
+              <div className="flex flex-col max-w-[144px] h-full justify-center">
+                <div className="text-[20px] uppercase font-semibold leading-tight mb-4">
+                  Save 35% all dslr cameras
+                </div>
+                <a
+                  href="./Cart.js"
+                  className="hover:scale-95 transition-all uppercase text-accent font-semibold"
+                >
+                  Shop Now
+                </a>
+              </div>
+              {/*img*/}
+              <img
+                src={PromoImg1}
+                alt="Camera"
+                className="hover:scale-90 transition-all absolute z-20 -top-4 -right-4"
+              />
+            </div>
             {/* Promo 2 */}
-            <div>Promo 2</div>
+            <div className="grad flex-1 h-[250px] rounded-[8px] overflow-hidden relative p-6">
+              {/* Text */}
+              <div className="flex flex-col max-w-[144px] h-full justify-center">
+                <div className="text-[20px] uppercase font-semibold leading-tight mb-4">
+                  Save 25% mirrorless cameras
+                </div>
+                <a
+                  href="./Cart.js"
+                  className="hover:scale-95 transition-all uppercase text-accent font-semibold"
+                >
+                  Shop Now
+                </a>
+              </div>
+              {/*img*/}
+              <img
+                src={PromoImg2}
+                alt="Camera"
+                className="hover:scale-90 transition-all absolute z-20 top-4 -right-6"
+              />
+            </div>
           </div>
         </div>
       </div>

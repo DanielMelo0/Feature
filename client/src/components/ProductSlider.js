@@ -12,8 +12,6 @@ import { Pagination, Navigation } from "swiper";
 import Product from "../components/Product";
 
 const ProductSlider = ({ data }) => {
-  console.log(data);
-
   return (
     <Swiper
       modules={[Pagination, Navigation]}
