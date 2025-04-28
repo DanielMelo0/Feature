@@ -43,7 +43,7 @@ const Hero = () => {
                 className="hover:scale-90 transition-all absolute z-20 -top-4 -right-4"
               />
             </div>
-            {/* Promo 2 */}
+            {/* Promo 2 */},
             <div className="grad flex-1 h-[250px] rounded-[8px] overflow-hidden relative p-6">
               {/* Text */}
               <div className="flex flex-col max-w-[144px] h-full justify-center">
@@ -51,7 +51,7 @@ const Hero = () => {
                   Save 25% mirrorless cameras
                 </div>
                 <a
-                  href="./Cart.js"
+                  href="#"
                   className="hover:scale-95 transition-all uppercase text-accent font-semibold"
                 >
                   Shop Now

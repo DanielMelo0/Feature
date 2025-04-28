@@ -19,7 +19,11 @@ const CategoryNav = () => {
           {data?.map((category) => {
             console.log(category);
             return (
-              <Link className="cursor-pointer uppercase" key={category.id}>
+              <Link
+                className="cursor-pointer uppercase"
+                to={`/products/`}
+                key={category.id}
+              >
                 {category.title}
               </Link>
             );
