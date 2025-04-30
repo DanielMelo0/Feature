@@ -27,13 +27,13 @@ const Hero = () => {
               {/* Text */}
               <div className="flex flex-col max-w-[144px] h-full justify-center">
                 <div className="text-[20px] uppercase font-semibold leading-tight mb-4">
-                  Save 35% all dslr cameras
+                  Descontos de 35% em cameras dslr
                 </div>
                 <a
                   href="./Cart.js"
                   className="hover:scale-95 transition-all uppercase text-accent font-semibold"
                 >
-                  Shop Now
+                  Saiba Mais
                 </a>
               </div>
               {/*img*/}
@@ -43,18 +43,18 @@ const Hero = () => {
                 className="hover:scale-90 transition-all absolute z-20 -top-4 -right-4"
               />
             </div>
-            {/* Promo 2 */},
+            {/* Promo 2 */}
             <div className="grad flex-1 h-[250px] rounded-[8px] overflow-hidden relative p-6">
               {/* Text */}
               <div className="flex flex-col max-w-[144px] h-full justify-center">
                 <div className="text-[20px] uppercase font-semibold leading-tight mb-4">
-                  Save 25% mirrorless cameras
+                  Descontos de 35% em cameras mirrorless
                 </div>
                 <a
-                  href="#"
+                  href="./Benefits.js"
                   className="hover:scale-95 transition-all uppercase text-accent font-semibold"
                 >
-                  Shop Now
+                  Saiba Mais
                 </a>
               </div>
               {/*img*/}

@@ -10,18 +10,17 @@ const CategoryNav = () => {
   console.log(data);
 
   return (
-    <aside>
+    <aside className="hidden xl:flex">
       <div className="bg-primary flex flex-col w-[286px] h-[500px] rounded-[8px] overflow-hidden">
         <div className="bg-accent py-4 font-semibold flex justify-center items-center uppercase text-primary">
-          Browse Categories
+          Buscar Categorias
         </div>
         <div className="flex flex-col gap-y-6 p-6">
           {data?.map((category) => {
-            console.log(category);
             return (
               <Link
                 className="cursor-pointer uppercase"
-                to={`/products/`}
+                to={`/products/${category.id}`}
                 key={category.id}
               >
                 {category.title}
