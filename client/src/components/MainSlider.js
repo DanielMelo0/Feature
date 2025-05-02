@@ -84,5 +84,4 @@ const MainSlider = () => {
     </Swiper>
   );
 };
-
 export default MainSlider;
