@@ -7,7 +7,6 @@ import { Link } from "react-router-dom";
 
 const CategoryNav = () => {
   const { data } = useFetch("/categories");
-  console.log(data);
 
   return (
     <aside className="hidden xl:flex">
