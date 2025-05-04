@@ -1,11 +1,13 @@
 import React from "react";
 // Import Swiper React Components
 import { Swiper, SwiperSlide } from "swiper/react";
+
 // Import Swiper Styles
 import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation";
 import "../slider.css";
+
 // Import Required Modules
 import { Pagination } from "swiper";
 
