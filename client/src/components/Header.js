@@ -16,16 +16,14 @@ import Cart from "../components/Cart";
 import { CartContext } from "../context/CartContext";
 
 const Header = () => {
-  console.log(useContext(CartContext));
-
-  const [isOpen, setIsOpen] = useState(false);
+  const { isOpen, setIsOpen } = useContext(CartContext);
 
   return (
-    <header>
+    <header className="bg-primary py-6 fixed w-full top-0 z-40 lg:relative xl:mb-[30px]">
       <div className="container mx-auto">
-        <div>
+        <div className="flex flex-row gap-4 lg:items-center justify-between mb-4 lg:mb-0">
           {/* Menu */}
-          <div>
+          <div className="text-3xl xl:hidden cursor-pointer">
             <FiMenu />
           </div>
           {/* Category Mobile */}
@@ -53,7 +51,11 @@ const Header = () => {
               {/* Amount */}
               <div>2</div>
             </div>
-            <div className="bg-[#0e0f10] shadow-xl fixed top-0 bottm-0 w-full z-10 md:max-w-[500px] transition-all duration-300">
+            <div
+              className={`${
+                isOpen ? "right-0" : "-right-full"
+              } bg-[#0e0f10] shadow-xl fixed top-0 bottom-0 w-full z-10 md:max-w-[500px] transition-all duration-300`}
+            >
               <Cart />
             </div>
           </div>
