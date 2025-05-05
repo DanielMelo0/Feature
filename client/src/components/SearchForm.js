@@ -1,10 +1,33 @@
-import React from "react";
+import React, { useState } from "react";
 import { FiSearch } from "react-icons/fi";
 
+// useNavigate Hook Start
+import { useNavigate } from "react-router-dom";
+
 const SearchForm = () => {
+  const navigate = useNavigate();
+  const [searchTerm, setSearchTerm] = useState("");
+
+  const handleSearchInput = (e) => {
+    setSearchTerm(e.target.value);
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    console.log(searchTerm);
+    if (searchTerm.length > 0) {
+      navigate(`/search?query=${searchTerm}`);
+    } else {
+      console.log("Seacrh something");
+    }
+  };
+
+  // useNavigate Hook End
+
   return (
-    <form className="w-full relative">
+    <form onSubmit={handleSubmit} className="w-full relative">
       <input
+        onChange={handleSearchInput}
         className="input"
         type="text"
         placeholder="Pesquise um produto..."
