@@ -21,14 +21,23 @@ const Search = () => {
   console.log(data);
 
   return (
-    <div>
+    <div className="mb-[30px] pt-40 md:pt-4 xl:pt-0">
       <div className="container mx-auto">
-        <div>
-          {/* Products Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3">
-            {data?.map((product) => {
-              return <Product product={product} />;
-            })}
+        <div className="flex gap-x-[30px]">
+          {/* Category Nav */}
+          <CategoryNav />
+          <div>
+            <div>
+              {data?.length > 0
+                ? `${data.length} resultados para ${searchTerm}`
+                : `Não encontramos resultados para ${searchTerm}`}
+            </div>
+            {/* Products Grid */}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-4 gap-[15px] md:gap-[30px]">
+              {data?.map((product) => {
+                return <Product product={product} key={product.id} />;
+              })}
+            </div>
           </div>
         </div>
       </div>
