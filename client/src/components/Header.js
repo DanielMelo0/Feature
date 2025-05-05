@@ -73,7 +73,7 @@ const Header = () => {
           </div>
         </div>
 
-        <div className="lg:hidden">
+        <div className="xl:hidden">
           <SearchForm />
         </div>
       </div>
