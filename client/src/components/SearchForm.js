@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FiSearch } from "react-icons/fi";
 
 // useNavigate Hook Start
@@ -7,6 +7,15 @@ import { useNavigate } from "react-router-dom";
 const SearchForm = () => {
   const navigate = useNavigate();
   const [searchTerm, setSearchTerm] = useState("");
+  const [isAnimating, setIsAnimating] = useState(false);
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setIsAnimating(false);
+    }, 1000);
+    // clear Timeout Event
+    return () => clearTimeout(timeout);
+  });
 
   const handleSearchInput = (e) => {
     setSearchTerm(e.target.value);
@@ -14,18 +23,28 @@ const SearchForm = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
     console.log(searchTerm);
+
     if (searchTerm.length > 0) {
       navigate(`/search?query=${searchTerm}`);
+      document.querySelector("input").value = "";
+      setSearchTerm("");
     } else {
-      console.log("Seacrh something");
+      // If Input is Empty set Animation to True
+      console.log("Search something");
+      setIsAnimating(true);
     }
   };
 
   // useNavigate Hook End
-
   return (
-    <form onSubmit={handleSubmit} className="w-full relative">
+    <form
+      onSubmit={handleSubmit}
+      className={`${
+        isAnimating ? "animate-shake" : "animate-none"
+      } w-full relative`}
+    >
       <input
         onChange={handleSearchInput}
         className="input"
