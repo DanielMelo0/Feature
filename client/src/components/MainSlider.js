@@ -18,26 +18,26 @@ const sliderData = [
   {
     img: CameraImg,
     pretitle: "Special offer",
-    titlePart1: "Desconto de 20%",
+    titlePart1: "Descontos de 20%",
     titlePart2: "Na sua",
-    titlePart3: "Primeira Comra",
-    btnText: "Compre Agore",
+    titlePart3: "Primeira Compra",
+    btnText: "Compre Agora",
   },
   {
     img: CameraImg,
     pretitle: "Special offer",
-    titlePart1: "Desconto de 20%",
+    titlePart1: "Descontos de 20%",
     titlePart2: "Na sua",
-    titlePart3: "Primeira Comra",
-    btnText: "Compre Agore",
+    titlePart3: "Primeira Compra",
+    btnText: "Saiba Mais",
   },
   {
     img: CameraImg,
     pretitle: "Special offer",
-    titlePart1: "Desconto de 20%",
+    titlePart1: "Descontos de 20%",
     titlePart2: "Na sua",
-    titlePart3: "Primeira Comra",
-    btnText: "Compre Agore",
+    titlePart3: "Primeira Compra",
+    btnText: "Compre Agora",
   },
 ];
 
@@ -67,7 +67,7 @@ const MainSlider = () => {
                     {slide.titlePart3}
                   </div>
                   <button className="btn btn-accent mx-auto lg:mx-0">
-                    Compre Já
+                    {slide.btnText}
                   </button>
                 </div>
                 {/* Image */}
