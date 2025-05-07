@@ -27,7 +27,7 @@ const Search = () => {
           {/* Category Nav */}
           <CategoryNav />
           <div>
-            <div className="py-3 text-xl uppercase text-center">
+            <div className="py-3 text-xl uppercase text-center lg:text-left">
               {data?.length > 0
                 ? `${data.length} resultados para ${searchTerm}`
                 : `Não encontramos resultados para ${searchTerm}`}
