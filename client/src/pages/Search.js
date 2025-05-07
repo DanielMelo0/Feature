@@ -21,13 +21,13 @@ const Search = () => {
   console.log(data);
 
   return (
-    <div className="mb-[30px] pt-40 md:pt-4 xl:pt-0">
+    <div className="mb-[30px] pt-40 lg:pt-4 xl:pt-0">
       <div className="container mx-auto">
         <div className="flex gap-x-[30px]">
           {/* Category Nav */}
           <CategoryNav />
           <div>
-            <div>
+            <div className="py-3 text-xl uppercase text-center">
               {data?.length > 0
                 ? `${data.length} resultados para ${searchTerm}`
                 : `Não encontramos resultados para ${searchTerm}`}
