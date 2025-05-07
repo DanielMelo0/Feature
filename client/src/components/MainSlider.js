@@ -17,7 +17,7 @@ import CameraImg from "../img/camera.png";
 const sliderData = [
   {
     img: CameraImg,
-    pretitle: "Special offer",
+    pretitle: "Oferta Especial",
     titlePart1: "Descontos de 20%",
     titlePart2: "Na sua",
     titlePart3: "Primeira Compra",
@@ -25,7 +25,7 @@ const sliderData = [
   },
   {
     img: CameraImg,
-    pretitle: "Special offer",
+    pretitle: "Oferta Especial",
     titlePart1: "Descontos de 20%",
     titlePart2: "Na sua",
     titlePart3: "Primeira Compra",
@@ -33,7 +33,7 @@ const sliderData = [
   },
   {
     img: CameraImg,
-    pretitle: "Special offer",
+    pretitle: "Oferta Especial",
     titlePart1: "Descontos de 20%",
     titlePart2: "Na sua",
     titlePart3: "Primeira Compra",
