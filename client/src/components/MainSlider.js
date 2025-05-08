@@ -56,7 +56,7 @@ const MainSlider = () => {
           return (
             <SwiperSlide key={index}>
               <div className="flex flex-col lg:flex-row h-full p-[20px] md:p-[60px]:">
-                {/* Text */}
+                {/* Text Here */}
                 <div className="w-full lg:flex-1">
                   <div className="uppercase mb-1 text-center lg:text-left">
                     {slide.pretitle}
@@ -70,7 +70,7 @@ const MainSlider = () => {
                     {slide.btnText}
                   </button>
                 </div>
-                {/* Image */}
+                {/* Image Here */}
                 <div className="flex-1">
                   <img
                     className="xl:absolute xl:-right-16 xl:-bottom-12"
