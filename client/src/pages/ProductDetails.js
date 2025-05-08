@@ -17,15 +17,16 @@ import RelatedProducts from "../components/RelatedProducts";
 
 const ProductDetails = () => {
   const { id } = useParams();
-  console.log(id);
 
   // Get Product data Based on the Id
   const { data } = useFetch(`/products?populate=*&filters[id][$eq]=${id}`);
-  console.log(data);
 
   if (!data) {
     return <div className="container mx-auto">Carregando...</div>;
   }
+
+  // Category Title
+  const categoryTitle = data[0].categories[0].title;
 
   return (
     <div className="mb-16 pt-44 lg:pt-[30px] xl:pt-0">
@@ -36,26 +37,30 @@ const ProductDetails = () => {
             <img
               src={`http://localhost:1337${data[0].image.url}`}
               alt="Product"
-              className="w-full max-w-[65%]"
+              className="hover:scale-90 transition-all w-full max-w-[65%]"
             />
           </div>
-          <div className="flex-1 bg-primary">
+          <div className="flex-1 bg-primary p-12 xl:p-20 rounded-lg flex flex-col justify-center">
             {/* Category Title Here */}
-            <div>Cameras {data[0].categories[0].title}</div>
-            {/* Product Title Here */}
-            <h2>{data[0].title}</h2>
-            {/* Product Description Here */}
-            <p>{data[0].description}</p>
-            {/* Price and Button */}
-            <div>
-              {/* Price */}
-              <div>R$ {data[0].price} </div>
+            <div className="uppercase text-accent text-lg font-medium mb-2">
+              Cameras {data[0].categories[0].title}
             </div>
-            <button className="btn btn-accent">Adicionar ao carrinho</button>
+            {/* Product Title Here */}
+            <h2 className="h2 mb-4">{data[0].title}</h2>
+            {/* Product Description Here */}
+            <p className="mb-12">{data[0].description}</p>
+            {/* Price and Button */}
+            <div className="flex items-center gap-x-8">
+              {/* Price */}
+              <div className="text-3xl text-accent font-semibold">
+                R$ {data[0].price}
+              </div>
+              <button className="btn btn-accent">Adicionar ao carrinho</button>
+            </div>
           </div>
         </div>
         {/* Related Products */}
-        <RelatedProducts />
+        <RelatedProducts categoryTitle={categoryTitle} />
       </div>
     </div>
   );
