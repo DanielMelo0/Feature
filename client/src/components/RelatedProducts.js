@@ -11,7 +11,7 @@ const RelatedProducts = ({ categoryTitle }) => {
     `/products?populate=*&filters[categories][title]=${categoryTitle}`
   );
 
-  return <div>RelatedProducts</div>;
+  return <div>Related Products</div>;
 };
 
 export default RelatedProducts;
