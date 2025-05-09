@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useContext } from "react";
 
 // useParams Hook
 import { useParams } from "react-router-dom";
@@ -16,6 +16,8 @@ import CategoryNav from "../components/CategoryNav";
 import RelatedProducts from "../components/RelatedProducts";
 
 const ProductDetails = () => {
+  const { addToCart } = useContext(CartContext);
+
   const { id } = useParams();
 
   // Get Product data Based on the Id
@@ -55,7 +57,12 @@ const ProductDetails = () => {
               <div className="text-3xl text-accent font-semibold">
                 R$ {data[0].price}
               </div>
-              <button className="btn btn-accent">Adicionar ao carrinho</button>
+              <button
+                onClick={() => addToCart(data, id)}
+                className="btn btn-accent"
+              >
+                Adicionar ao carrinho
+              </button>
             </div>
           </div>
         </div>

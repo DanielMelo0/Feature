@@ -26,7 +26,7 @@ const Header = () => {
           {/* Menu */}
           <div
             onClick={() => setCatNavMobile(true)}
-            className="text-3xl xl:hidden cursor-pointer'"
+            className="text-3xl xl:hidden cursor-pointer"
           >
             <FiMenu />
           </div>

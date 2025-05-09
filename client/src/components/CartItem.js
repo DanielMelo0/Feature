@@ -1,7 +1,17 @@
-import React from 'react';
+import React from "react";
 
-const CartItem = () => {
-  return <div>CartItem</div>;
+// Link Import
+import { Link } from "react-router-dom";
+
+const CartItem = ({ item }) => {
+  return (
+    <div className="flex">
+      <Link>
+        <img src="" alt="" />
+      </Link>
+      .
+    </div>
+  );
 };
 
 export default CartItem;
