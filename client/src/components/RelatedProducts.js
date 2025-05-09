@@ -11,7 +11,16 @@ const RelatedProducts = ({ categoryTitle }) => {
     `/products?populate=*&filters[categories][title]=${categoryTitle}`
   );
 
-  return <div>Related Products</div>;
+  return (
+    <div className="mb-16">
+      <div className="container mx-auto">
+        <h2 className="h2 mb-6 text-center xl:text-left">
+          Produtos Relacionados
+        </h2>
+        <ProductSlider data={data} />
+      </div>
+    </div>
+  );
 };
 
 export default RelatedProducts;
