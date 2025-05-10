@@ -43,11 +43,18 @@ const CartProvider = ({ children }) => {
     setIsOpen(true);
   };
 
+  // Remove From Cart
+  const removeFromCart = (id) => {
+    console.log(`item ${id} removed`);
+  };
+
   // Log Cart Content
-  console.log(cart);
+  //  console.log(cart);
 
   return (
-    <CartContext.Provider value={{ isOpen, setIsOpen, addToCart, cart }}>
+    <CartContext.Provider
+      value={{ isOpen, setIsOpen, addToCart, cart, removeFromCart }}
+    >
       {children}
     </CartContext.Provider>
   );
