@@ -1,4 +1,4 @@
-import React, { createContext, useState } from "react";
+import React, { createContext, useState, useEffect } from "react";
 
 export const CartContext = createContext();
 
@@ -8,6 +8,16 @@ const CartProvider = ({ children }) => {
   const [itemsAmount, setItemsAmount] = useState(0);
   const [amount, setAmount] = useState(0);
   const [total, setTotal] = useState(0);
+
+  // Cart Amount
+
+  useEffect(() => {
+    const amount = cart.reduce((a, c) => {
+      return a + c.amount;
+    }, 0);
+
+    setItemsAmount(amount);
+  }, [cart]);
 
   // Add To Cart
   const addToCart = (item, id) => {
@@ -45,15 +55,61 @@ const CartProvider = ({ children }) => {
 
   // Remove From Cart
   const removeFromCart = (id) => {
-    console.log(`item ${id} removed`);
+    const newCart = cart.filter((item) => {
+      return item.id !== id;
+    });
+
+    setCart(newCart);
   };
 
-  // Log Cart Content
-  //  console.log(cart);
+  // Handle Input
+  const handleInput = (e, id) => {
+    const value = parseInt(e.target.value);
+
+    // Find Item BY ID
+    const cartItem = cart.find((item) => {
+      return item.id === id;
+    });
+
+    if (cartItem) {
+      const newCart = cart.map((item) => {
+        if (item.id === id) {
+          if (isNaN(value)) {
+            setAmount(1);
+            return { ...item, amount: 1 };
+          } else {
+            setAmount(value);
+            return { ...item, amount: value };
+          }
+        } else {
+          return item;
+        }
+      });
+
+      setCart(newCart);
+    }
+    setIsOpen(true);
+  };
+
+  // Handle Select
+
+  const handleSelect = (e, id) => {
+    console.log(e.target.value);
+  };
+  //
 
   return (
     <CartContext.Provider
-      value={{ isOpen, setIsOpen, addToCart, cart, removeFromCart }}
+      value={{
+        isOpen,
+        setIsOpen,
+        addToCart,
+        cart,
+        removeFromCart,
+        itemsAmount,
+        handleInput,
+        handleSelect,
+      }}
     >
       {children}
     </CartContext.Provider>

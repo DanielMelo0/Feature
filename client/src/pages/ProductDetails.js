@@ -54,7 +54,7 @@ const ProductDetails = () => {
             {/* Price and Button */}
             <div className="flex items-center gap-x-8">
               {/* Price */}
-              <div className="text-3xl text-accent font-semibold">
+              <div className=" text-3xl  text-accent font-semibold">
                 R$ {data[0].price}
               </div>
               <button

@@ -36,7 +36,7 @@ const CartItem = ({ item }) => {
             <Qty item={item} />
           </div>
           {/* Price Items Amount*/}
-          <div className="text-accent text-xl font-medium">
+          <div className="text-accent text-xl font-semibold pb-3">
             $ {item.price * item.amount}
           </div>
         </div>
