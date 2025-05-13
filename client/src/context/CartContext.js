@@ -19,6 +19,14 @@ const CartProvider = ({ children }) => {
     setItemsAmount(amount);
   }, [cart]);
 
+  // Cart Total
+  useEffect(() => {
+    const total = cart.reduce((a, c) => {
+      return a + c.price * c.amount;
+    }, 0);
+    setTotal(total);
+  }, [cart]);
+
   // Add To Cart
   const addToCart = (item, id) => {
     const itemID = parseInt(id);
@@ -92,7 +100,6 @@ const CartProvider = ({ children }) => {
   };
 
   // Handle Select
-
   const handleSelect = (e, id) => {
     const value = parseInt(e.target.value);
     const cartItem = cart.find((item) => {
@@ -127,6 +134,7 @@ const CartProvider = ({ children }) => {
         itemsAmount,
         handleInput,
         handleSelect,
+        total,
       }}
     >
       {children}
