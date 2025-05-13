@@ -25,7 +25,12 @@ const CategoryNavMobile = ({ setCatNavMobile }) => {
       <div className="flex flex-col gap-y-8">
         {data?.map((category) => {
           return (
-            <Link className="font-medium uppercase" key={category.id}>
+            <Link
+              onClick={() => setCatNavMobile(false)}
+              to={`/products/${category.id}`}
+              className="font-medium uppercase"
+              key={category.id}
+            >
               Cameras {category.title}
             </Link>
           );

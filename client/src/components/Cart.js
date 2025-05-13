@@ -9,7 +9,7 @@ import { CartContext } from "../context/CartContext";
 import CartItem from "../components/CartItem";
 
 const Cart = () => {
-  const { setIsOpen, cart, total } = useContext(CartContext);
+  const { setIsOpen, cart, total, clearCart } = useContext(CartContext);
 
   return (
     <div className="w-full h-full px-4 text-white">
@@ -48,7 +48,10 @@ const Cart = () => {
       <div>
         {cart.length >= 1 ? (
           <div className="flex justify-between gap-x-4">
-            <button className="btn btn-accent hover:bg-accent-hover font-medium text-primary">
+            <button
+              onClick={clearCart}
+              className="btn btn-accent hover:bg-accent-hover font-medium text-primary"
+            >
               Limpar Carrinho
             </button>
             <button className="btn btn-accent hover:bg-accent-hover text-primary font-semibold flex-1 px-2 gap-x-2">

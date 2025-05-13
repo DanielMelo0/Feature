@@ -121,7 +121,11 @@ const CartProvider = ({ children }) => {
 
     console.log(cartItem);
   };
-  //
+
+  // Clear Cart
+  const clearCart = () => {
+    setCart([]);
+  };
 
   return (
     <CartContext.Provider
@@ -135,6 +139,7 @@ const CartProvider = ({ children }) => {
         handleInput,
         handleSelect,
         total,
+        clearCart,
       }}
     >
       {children}
