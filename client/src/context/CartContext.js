@@ -94,7 +94,25 @@ const CartProvider = ({ children }) => {
   // Handle Select
 
   const handleSelect = (e, id) => {
-    console.log(e.target.value);
+    const value = parseInt(e.target.value);
+    const cartItem = cart.find((item) => {
+      return item.id === id;
+    });
+
+    if (cartItem) {
+      const newCart = [...cart].map((item) => {
+        if (item.id === id) {
+          setAmount(value);
+          return { ...item, amount: value };
+        } else {
+          return item;
+        }
+      });
+
+      setCart(newCart);
+    }
+
+    console.log(cartItem);
   };
   //
 

@@ -8,7 +8,7 @@ const Qty = ({ item }) => {
 
   return (
     <div className="flex gap-x-6 items-center text-primary">
-      {item.amount > 10 ? (
+      {item.amount < 10 ? (
         <select
           onChange={(e) => handleSelect(e, item.id)}
           value={item.amount}
@@ -22,7 +22,7 @@ const Qty = ({ item }) => {
           <option value="6">6</option>
           <option value="7">7</option>
           <option value="8">8</option>
-          <option value="8">9</option>
+          <option value="9">9</option>
           <option value="10">10+</option>
         </select>
       ) : (
